@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Desktop Control - Browser Bridge",
+  "version": "1.0",
+  "description": "LLM 桌面控制代理的瀏覽器橋接擴充功能 — 透過 DOM 讀取與操作網頁",
+  "permissions": ["tabs", "scripting", "activeTab", "alarms"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
