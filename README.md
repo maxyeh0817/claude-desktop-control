@@ -84,7 +84,13 @@ It supports two control channels:
 
 ## Installation
 
-### 1. Install Python dependencies
+### 1. Clone to Claude Code skills directory
+
+```bash
+git clone https://github.com/maxyeh0817/claude-desktop-control.git ~/.claude/skills/claude-desktop-control
+```
+
+### 2. Install Python dependencies
 
 ```bash
 pip install pywinauto            # Desktop control (required)
@@ -92,68 +98,27 @@ pip install websockets           # Browser control (required for browser feature
 pip install Pillow               # Screenshot support (optional)
 ```
 
-### 2. Install Chrome Extension (for browser control)
+### 3. Install Chrome Extension (for browser control)
 
 1. Open Chrome → navigate to `chrome://extensions/`
 2. Enable **Developer mode**
-3. Click **Load unpacked** → select the `browser-extension/` folder
-
-### 3. Start the Bridge Server (for browser control)
-
-The CLI auto-starts the bridge, or run manually:
-
-```bash
-python scripts/browser_bridge.py
-```
+3. Click **Load unpacked** → select the `~/.claude/skills/claude-desktop-control/browser-extension/` folder
 
 ## Usage
 
-All commands go through the CLI entry point:
+Once installed, simply open Claude Code in any directory that contains (or is under) the `~/.claude` folder — Claude will automatically discover and use the skill.
 
 ```bash
-python scripts/desktop_ctl.py <command> [options]
+# Just launch Claude Code as usual
+claude
 ```
 
-### Desktop Examples
+Claude will be able to control your desktop applications and Chrome browser tabs through natural language. For example:
 
-```bash
-# List windows
-python scripts/desktop_ctl.py windows
-
-# Inspect a window's UI tree
-python scripts/desktop_ctl.py inspect "Chrome" --depth 6 --filter "Button,Edit"
-
-# Click a button by name
-python scripts/desktop_ctl.py action _ click --window "App" --name "OK"
-
-# Type text (clipboard-based, supports all languages)
-python scripts/desktop_ctl.py action _ type_text --value "Hello 你好" --window "App" --name "Editor"
-
-# Send a hotkey
-python scripts/desktop_ctl.py action _ keyboard --value "ctrl+s" --window "App" --name "Editor"
-
-# Read document text
-python scripts/desktop_ctl.py read_text "Word" --method clipboard
-```
-
-### Browser Examples
-
-```bash
-# List Chrome tabs
-python scripts/desktop_ctl.py browser_tabs
-
-# Inspect current tab's DOM
-python scripts/desktop_ctl.py browser_inspect active
-
-# Click an element
-python scripts/desktop_ctl.py browser_action active b_3 click
-
-# Type into an input field
-python scripts/desktop_ctl.py browser_action active b_5 set_value --value "search query"
-
-# Read page text
-python scripts/desktop_ctl.py browser_read_text active --selector "article"
-```
+- "List all open windows"
+- "Click the OK button in the dialog"
+- "Type 'Hello' into the search box in Chrome"
+- "Read the text content of the current web page"
 
 ## When to Use Desktop vs Browser
 

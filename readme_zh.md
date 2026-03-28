@@ -78,7 +78,13 @@ inspect UI → 分析元素 → 執行操作 → 確認結果 → 重複
 
 ## 安裝
 
-### 1. 安裝 Python 依賴
+### 1. 將專案複製到 Claude Code 技能目錄
+
+```bash
+git clone https://github.com/maxyeh0817/claude-desktop-control.git ~/.claude/skills/claude-desktop-control
+```
+
+### 2. 安裝 Python 依賴
 
 ```bash
 pip install pywinauto            # 桌面控制（必要）
@@ -86,68 +92,27 @@ pip install websockets           # 瀏覽器控制（瀏覽器功能必要）
 pip install Pillow               # 截圖支援（選用）
 ```
 
-### 2. 安裝 Chrome 擴充功能（瀏覽器控制用）
+### 3. 安裝 Chrome 擴充功能（瀏覽器控制用）
 
 1. 開啟 Chrome → 前往 `chrome://extensions/`
 2. 開啟 **開發人員模式**
-3. 點選 **載入未封裝項目** → 選擇 `browser-extension/` 資料夾
-
-### 3. 啟動 Bridge 伺服器（瀏覽器控制用）
-
-CLI 會自動啟動 bridge，也可手動啟動：
-
-```bash
-python scripts/browser_bridge.py
-```
+3. 點選 **載入未封裝項目** → 選擇 `~/.claude/skills/claude-desktop-control/browser-extension/` 資料夾
 
 ## 使用方式
 
-所有指令透過 CLI 入口執行：
+安裝完成後，只需在包含 `~/.claude` 資料夾的目錄下啟動 Claude Code，技能會自動被載入使用。
 
 ```bash
-python scripts/desktop_ctl.py <指令> [選項]
+# 像平常一樣啟動 Claude Code 即可
+claude
 ```
 
-### 桌面範例
+Claude 將能透過自然語言控制你的桌面應用程式和 Chrome 瀏覽器分頁，例如：
 
-```bash
-# 列出視窗
-python scripts/desktop_ctl.py windows
-
-# 檢視視窗的 UI 樹
-python scripts/desktop_ctl.py inspect "Chrome" --depth 6 --filter "Button,Edit"
-
-# 依名稱點擊按鈕
-python scripts/desktop_ctl.py action _ click --window "App" --name "確定"
-
-# 輸入文字（剪貼簿方式，支援所有語言）
-python scripts/desktop_ctl.py action _ type_text --value "Hello 你好" --window "App" --name "文件"
-
-# 送快捷鍵
-python scripts/desktop_ctl.py action _ keyboard --value "ctrl+s" --window "App" --name "文件"
-
-# 讀取文件文字
-python scripts/desktop_ctl.py read_text "Word" --method clipboard
-```
-
-### 瀏覽器範例
-
-```bash
-# 列出 Chrome 分頁
-python scripts/desktop_ctl.py browser_tabs
-
-# 檢視當前分頁的 DOM
-python scripts/desktop_ctl.py browser_inspect active
-
-# 點擊元素
-python scripts/desktop_ctl.py browser_action active b_3 click
-
-# 在輸入框中輸入
-python scripts/desktop_ctl.py browser_action active b_5 set_value --value "搜尋內容"
-
-# 讀取頁面文字
-python scripts/desktop_ctl.py browser_read_text active --selector "article"
-```
+- 「列出所有開啟的視窗」
+- 「點擊對話框中的確定按鈕」
+- 「在 Chrome 的搜尋框中輸入 Hello」
+- 「讀取目前網頁的文字內容」
 
 ## 桌面 vs 瀏覽器：何時用哪個？
 
