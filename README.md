@@ -1,4 +1,10 @@
-# Desktop Control
+# Claude Desktop Control
+
+![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python&logoColor=white)
+![Windows](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white)
+![Chrome](https://img.shields.io/badge/Chrome-Extension-4285F4?logo=googlechrome&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Works on my device](https://img.shields.io/badge/Works%20on-my%20device-ff69b4)
 
 A Claude Code skill that enables LLM agents to see, read, and operate any Windows desktop application and Chrome browser tab — like a real user — through UI Automation and DOM APIs.
 
@@ -6,7 +12,7 @@ A Claude Code skill that enables LLM agents to see, read, and operate any Window
 
 ## Overview
 
-Desktop Control bridges the gap between LLM agents and GUI applications. Instead of writing automation scripts, the agent follows a **see → decide → act** loop:
+Claude Desktop Control bridges the gap between LLM agents and GUI applications. Instead of writing automation scripts, the agent follows a **see → decide → act** loop:
 
 ```
 inspect UI → analyze elements → perform action → verify result → repeat

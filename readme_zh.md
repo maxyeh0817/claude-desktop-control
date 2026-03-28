@@ -1,4 +1,4 @@
-# Desktop Control — GUI 桌面控制
+# Claude Desktop Control — GUI 桌面控制
 
 一個 Claude Code 技能，讓 LLM 代理能夠像真人一樣看螢幕、讀取內容、操作任何 Windows 桌面應用程式與 Chrome 瀏覽器分頁。
 
@@ -6,7 +6,7 @@
 
 ## 概述
 
-Desktop Control 讓 LLM 代理與 GUI 應用程式之間不再有隔閡。代理不需要撰寫自動化腳本，而是遵循 **觀察 → 決策 → 行動** 的循環：
+Claude Desktop Control 讓 LLM 代理與 GUI 應用程式之間不再有隔閡。代理不需要撰寫自動化腳本，而是遵循 **觀察 → 決策 → 行動** 的循環：
 
 ```
 inspect UI → 分析元素 → 執行操作 → 確認結果 → 重複
